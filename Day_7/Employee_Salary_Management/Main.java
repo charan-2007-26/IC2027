@@ -29,7 +29,8 @@ public class Main {
         Scanner sc=new Scanner(System.in);
         EmployeeDAO Edao=new EmployeeDAO();
         System.out.println("Employee Salary Managements");
-        while (true) {
+        boolean con=true;
+        while (con) {
             System.out.println("1.Insert employee details into MySQL.");
             System.out.println("2.Search an employee using employee ID.");
             System.out.println("3.Display all employees:");
@@ -92,8 +93,27 @@ public class Main {
                    }
                      
                     break; 
-                    case 5:System.out.println("Exiting>>>>>>");
-                        break;      
+                case 4:
+                    System.out.println("Enter Employee id:");
+                    int Emp_id=sc.nextInt();
+                    System.out.println("Enter salary to update :");
+                    double sal=sc.nextDouble();
+                    try {
+                        boolean uEmployee=Edao.UpdateEmpSalary(Emp_id, sal);
+                    if (uEmployee!=false) {
+                        System.out.println("Salary updated Successfully!!!!!!!1");
+                    }else{
+                        System.out.println("Not updated!!!!!!");
+                    }
+                    } catch (Exception e) {
+                        // TODO: handle exception
+                    }
+
+                    break;    
+                case 5:
+                    System.out.println("Exiting>>>>>>");
+                    con=false;
+                    break;      
             
                 default:
                     break;

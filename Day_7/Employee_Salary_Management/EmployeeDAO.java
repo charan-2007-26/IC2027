@@ -23,7 +23,8 @@ public class EmployeeDAO {
 
             return ps.executeUpdate() > 0;
         }
-    }//search by Employee ID
+    }
+    //search by Employee ID
     public Employee SearchByID(int id) throws SQLException {
         String sql = "Select * from employees where Employee_id=?";
 
@@ -53,6 +54,20 @@ public class EmployeeDAO {
          }
          return emp;
     }
+    //update the salary by Employee Id
+    public boolean UpdateEmpSalary(int id,double salary) throws SQLException {
+        String sql = "update employees set salary=? where employee_id=?";
+
+         try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setDouble(1, salary);
+             ps.setInt(2, id);
+
+                  return ps.executeUpdate()>0;
+              
+             }
+    }
+
     
     
    // Helper method
