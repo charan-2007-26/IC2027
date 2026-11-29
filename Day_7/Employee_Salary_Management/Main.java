@@ -91,7 +91,9 @@ public class Main {
                     // TODO: handle exception
                    }
                      
-                    break;       
+                    break; 
+                    case 5:System.out.println("Exiting>>>>>>");
+                        break;      
             
                 default:
                     break;

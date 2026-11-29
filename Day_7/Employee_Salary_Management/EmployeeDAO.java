@@ -47,7 +47,7 @@ public class EmployeeDAO {
     try(Connection con=DBConnection.getConnection();
          PreparedStatement ps=con.prepareStatement(sql);
          ResultSet rs=ps.executeQuery();){
-            if (rs.next()) {
+            while(rs.next()) {
                 emp.add(mapRowToStudent(rs));
             }    
          }
