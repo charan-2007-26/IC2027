@@ -3,6 +3,7 @@ package com.smartretail.dao;
 import com.smartretail.interfaces.SalesOperations;
 import com.smartretail.model.CartItem;
 import com.smartretail.model.Sale;
+import com.smartretail.payment.Payment;
 import com.smartretail.util.DBConnection;
 import java.sql.Connection;
 import java.sql.Date;
@@ -17,8 +18,10 @@ import java.util.Map;
 
 public class SalesDAO implements SalesOperations {
     @Override
-    public int checkout(int customerId, String paymentMode, List<CartItem> items) throws SQLException {
+    public int checkout(int customerId, Payment payment, List<CartItem> items) throws SQLException {
         if (items == null || items.isEmpty()) throw new IllegalArgumentException("Cannot check out an empty cart.");
+        if (payment == null) throw new IllegalArgumentException("A payment method is required.");
+        String paymentMode = payment.getPaymentMode();
         if (!"CASH".equals(paymentMode) && !"UPI".equals(paymentMode) && !"CARD".equals(paymentMode)) {
             throw new IllegalArgumentException("Unsupported payment mode.");
         }
@@ -45,6 +48,7 @@ public class SalesDAO implements SalesOperations {
                     }
                 }
 
+                if (!payment.processPayment(total)) throw new SQLException("Payment was declined.");
                 int saleId = insertSale(connection, customerId, paymentMode, total);
                 for (CartItem item : items) {
                     insertSaleItem(connection, saleId, item);

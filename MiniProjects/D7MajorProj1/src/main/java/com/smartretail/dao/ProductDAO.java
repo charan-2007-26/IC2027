@@ -15,17 +15,34 @@ public class ProductDAO implements ProductOperations {
     @Override
     public int addProduct(Product product) throws SQLException {
         String sql = "INSERT INTO products (product_name, category, price, stock_quantity, supplier) VALUES (?, ?, ?, ?, ?)";
-        try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            statement.setString(1, product.getProductName());
-            statement.setString(2, product.getCategory());
-            statement.setDouble(3, product.getPrice());
-            statement.setInt(4, product.getStockQuantity());
-            statement.setString(5, product.getSupplier());
-            statement.executeUpdate();
-            try (ResultSet keys = statement.getGeneratedKeys()) {
-                if (!keys.next()) throw new SQLException("Creating product did not return an ID.");
-                return keys.getInt(1);
+        try (Connection connection = DBConnection.getConnection()) {
+            connection.setAutoCommit(false);
+            try (PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                statement.setString(1, product.getProductName());
+                statement.setString(2, product.getCategory());
+                statement.setDouble(3, product.getPrice());
+                statement.setInt(4, product.getStockQuantity());
+                statement.setString(5, product.getSupplier());
+                statement.executeUpdate();
+                int productId;
+                try (ResultSet keys = statement.getGeneratedKeys()) {
+                    if (!keys.next()) throw new SQLException("Creating product did not return an ID.");
+                    productId = keys.getInt(1);
+                }
+                if (product.getStockQuantity() > 0) {
+                    InventoryDAO.insertHistory(connection, productId, "STOCK_IN", product.getStockQuantity());
+                }
+                connection.commit();
+                return productId;
+            } catch (SQLException | RuntimeException exception) {
+                try {
+                    connection.rollback();
+                } catch (SQLException rollbackFailure) {
+                    exception.addSuppressed(rollbackFailure);
+                }
+                throw exception;
+            } finally {
+                connection.setAutoCommit(true);
             }
         }
     }

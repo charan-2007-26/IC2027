@@ -15,9 +15,7 @@ public class BillingService {
     public int checkout(int customerId, ShoppingCart cart, Payment payment) throws SQLException {
         if (cart == null || cart.isEmpty()) throw new IllegalArgumentException("The cart is empty.");
         if (payment == null) throw new IllegalArgumentException("A payment method is required.");
-        double total = cart.getTotal();
-        if (!payment.processPayment(total)) throw new IllegalStateException("Payment was declined.");
-        int saleId = sales.checkout(customerId, payment.getPaymentMode(), cart.getItems());
+        int saleId = sales.checkout(customerId, payment, cart.getItems());
         cart.clear();
         return saleId;
     }
