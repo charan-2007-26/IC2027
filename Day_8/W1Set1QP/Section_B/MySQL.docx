@@ -1,0 +1,11 @@
+//query to create a database named college_db.
+create database college_db;
+use college_db;
+// query to create the students table with the given columns
+create table students(Student_id int,Student_name varchar(50),age int , department varchar(50),marks int);
+//query to insert one student record.
+insert into students values(101,"Dhanush",18,"CSE DS",95);
+//query to display students who scored more than 75 marks
+select * from students where marks > 75;
+//query to update the marks of a student whose ID is 101
+update students set marks=99 where Student_id=101;
