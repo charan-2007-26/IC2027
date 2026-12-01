@@ -1,0 +1,17 @@
+// query to create a database named company_db.
+create database company_db;
+use company_db;
+//query to create the employees table with the given columns.
+create table employees
+   (employee_id int,employee_name varchar(50),
+   designation varchar(50),department varchar(50),
+   salary double);
+//query to insert one employee record.
+insert into employees 
+ values(101,"charan","SDE","development",85000.00);
+
+//display employees whose salary is greater than 30000.
+select * from employees where salary>30000;
+
+//query to delete an employee whose ID is 105.
+delete table employees where employee_id=105;
