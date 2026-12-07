@@ -22,7 +22,7 @@ public class ShoppingCartFinalBill {
         finalBill=(subtotal+gst)-(discount);
         System.out.println("Final Bill :"+finalBill);
      }else{
-        finalBill=subtotal+gst;git
+        finalBill=subtotal+gst;
            System.out.println("Final Bill :"+finalBill);
      }
 
