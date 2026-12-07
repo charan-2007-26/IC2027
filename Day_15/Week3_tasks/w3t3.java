@@ -31,6 +31,7 @@ public class w3t3 {
     public static void main(String[] args) {
         Student stud1=new Student(1, "charan", "csd", 80, 90, 100);
         stud1.result();
-        
+         Student stud2=new Student(2, "Dhanush", "cse", 80, 90, 50);
+        stud2.result();
     }
 }
