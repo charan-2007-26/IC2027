@@ -2,7 +2,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-public class task_11 {
+public class task_15 {
     
     public static void main(String[] args) {
         Map<String,Integer> Marks=new HashMap<>();
