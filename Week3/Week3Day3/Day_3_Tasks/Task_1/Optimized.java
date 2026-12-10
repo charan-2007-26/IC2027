@@ -1,7 +1,7 @@
 package Day_3_Tasks.Task_1;
 import java.util.*;
 
-public class DuplicateTransactions {
+public class Optimized {
     public static void main(String[] args) {
         int[] transactions = {101, 205, 301, 205, 405, 101, 501};
         
