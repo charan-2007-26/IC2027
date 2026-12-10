@@ -1,3 +1,4 @@
+package Section_D;
 public class MatrixTranspose {
     public static void main(String[] args) {
         // 1. Create the original 2x3 matrix (2 rows, 3 columns)
