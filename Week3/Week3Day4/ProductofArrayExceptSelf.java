@@ -11,7 +11,7 @@ public class ProductofArrayExceptSelf {
             }
             result[i]=product;
            
-            System.out.println(result[i]+" ");
+            System.out.print(result[i]+" ");
         }
        
     }
